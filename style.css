@@ -405,6 +405,26 @@ a {
     color: var(--accent);
 }
 
+/* 묶음 이름 + 저장소 버튼을 한 줄에 */
+.pr-label-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.pr-label-row .pr-label {
+    margin-top: 0;
+    margin-right: 4px;
+}
+
+/* 묶음 옆의 작은 버튼 */
+.link-sm {
+    min-height: 24px;
+    padding: 0 10px;
+    font-size: 11px;
+}
+
 .pr-points {
     padding-left: 18px;
     display: flex;

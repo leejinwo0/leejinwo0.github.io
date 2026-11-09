@@ -114,8 +114,9 @@
                             <h3 class="pr-name">서울 히스토리맵, 1919년 3월 그날의 발자취</h3>
                         </div>
                         <p class="pr-sub">1인 · 기획 · 개발 · 배포</p>
-                        <div class="pr-meta"><span class="pr-date"><img class="ic ic-sm" src="icons/calendar.svg" alt="" width="14" height="14">2026.06.18 -</span>
+                        <div class="pr-meta"><span class="pr-date"><img class="ic ic-sm" src="icons/calendar.svg" alt="" width="14" height="14">2026.06.18 –</span>
                             <a class="link-btn" href="https://march-first-storypage.vercel.app/" target="_blank" rel="noopener">사이트</a>
+                            <a class="link-btn" href="https://github.com/leejinwo0/march-first-storypage" target="_blank" rel="noopener">GitHub</a>
                             <button type="button" class="link-btn js-docs" data-title="서울 히스토리맵, 1919년 3월 그날의 발자취" data-folder="docs/projects" data-docs="20260401-seoul-history-map-plan">수행계획서</button>
                         </div>
                         <!-- 주요 성과: <li> 한 줄 = 성과 하나 -->
@@ -145,10 +146,25 @@
                             <a class="link-btn" href="https://gomgom-firefighters.vercel.app" target="_blank" rel="noopener">사이트</a>
                         </div>
 
-                        <!-- 주요 성과: 해커톤(팀) / 리팩터링(개인) 두 묶음 -->
+                        <!-- 주요 성과: 해커톤(팀) / 리팩터링(개인) 두 묶음, 묶음 이름 옆 버튼 = 그 버전의 저장소 -->
                         <p class="pr-block">주요 성과</p>
 
-                        <p class="pr-label">해커톤 · 6인 팀</p>
+                        <div class="pr-label-row">
+                            <p class="pr-label">리팩터링 · 배포 · 개인</p>
+                            <a class="link-btn link-sm" href="https://github.com/leejinwo0/gomgom-firefighters" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                        <ul class="pr-points">
+                            <li>1194x834 고정 태블릿 전용 화면을 공통 레이아웃 4종으로 정리해 데스크톱 · 태블릿 · 스마트폰 반응형으로 재구성</li>
+                            <li>구조가 같은 시나리오 페이지 31개를 데이터 파일 1개 + 공통 컴포넌트로 전환해 프론트엔드 코드 약 16,800줄 → 4,300줄로 축소</li>
+                            <li>방마다 복사된 360° 뷰어 모듈 12개를 RoomViewer 1개로 통합하고, 포인터 이벤트로 터치 조작 지원</li>
+                            <li>YOLOv5 탐지 좌표를 360° 화면 각도(yaw · pitch)로 변환해, 화면에서 물체를 눌러 상호작용하도록 연결</li>
+                            <li>API 주소 · 세션 · 파일 경로 등 동작하지 않던 연결을 정리하고, 이미지를 WebP로 변환해 용량 약 51MB → 1.7MB로 축소</li>
+                            <li>Create React App을 Vite로 전환하고 Vercel 자동 배포, 서버 없이 전 과정을 체험할 수 있는 데모 모드 구현</li>
+                        </ul>
+
+                        <div class="pr-label-row">
+                            <p class="pr-label">해커톤 · 6인 팀</p>
+                        </div>
                         <ul class="pr-points">
                             <li>뉴노멀 프로젝트에서 (주)위니드소프트와 협업한 화재현장 감식 플랫폼의 기술 일부를 바탕으로, 아동 대상 VR 화재 대피 시뮬레이션 기획 · 개발</li>
                             <li>2025 세종 DX해커톤 AI활용 콘텐츠 부문 대상 수상</li>
@@ -158,19 +174,13 @@
                             <li>화려한 그래픽과 렌더링 속도 사이의 의견 차이를 직접 비교 · 검증해 디자인팀과 인터페이스 방향 조율</li>
                         </ul>
 
-                        <p class="pr-label">리팩터링 · 배포 · 개인</p>
-                        <ul class="pr-points">
-                            <li>1194×834 고정 태블릿 전용 화면을 공통 레이아웃 4종으로 정리해 데스크톱 · 태블릿 · 스마트폰 반응형으로 재구성</li>
-                            <li>구조가 같은 시나리오 페이지 31개를 데이터 파일 1개 + 공통 컴포넌트로 전환해 프론트엔드 코드 약 16,800줄 → 4,300줄로 축소</li>
-                            <li>방마다 복사된 360° 뷰어 모듈 12개를 RoomViewer 1개로 통합하고, 포인터 이벤트로 터치 조작 지원</li>
-                            <li>YOLOv5 탐지 좌표를 360° 화면 각도(yaw · pitch)로 변환해, 화면에서 물체를 눌러 상호작용하도록 연결</li>
-                            <li>API 주소 · 세션 · 파일 경로 등 동작하지 않던 연결을 정리하고, 이미지를 WebP로 변환해 용량 약 51MB → 1.7MB로 축소</li>
-                            <li>Create React App을 Vite로 전환하고 Vercel 자동 배포, 서버 없이 전 과정을 체험할 수 있는 데모 모드 구현</li>
-                        </ul>
-
                         <!-- 사용 기술: <span> 하나 = 기술 하나 -->
                         <p class="pr-block">사용 기술</p>
-                        <div class="pr-tags"><span>React</span><span>React Router</span><span>Vite</span><span>CSS Modules</span><span>Pannellum</span><span>Python</span><span>Flask</span><span>OpenCV</span><span>PyTorch</span><span>YOLOv5</span><span>Vercel</span><span>GitHub</span></div>
+                        <div class="pr-tags"><span>React</span><span>React Router</span><span>Vite</span><span>CSS Modules</span><span>Pannellum</span>
+                            <span>Python</span><span>Flask</span>
+                            <span>OpenCV</span><span>PyTorch</span><span>YOLOv5</span>
+                            <span>Vercel</span><span>GitHub</span>
+                        </div>
                     </article>
                 </li>
 
@@ -180,26 +190,47 @@
                         <div class="pr-head"><img class="ic" src="icons/folder.svg" alt="" width="18" height="18">
                             <h3 class="pr-name">역사위인특화 AI 챗봇</h3>
                         </div>
-                        <p class="pr-sub">4인 팀 · 기획 · 개발</p>
-                        <div class="pr-meta"><span class="pr-date"><img class="ic ic-sm" src="icons/calendar.svg" alt="" width="14" height="14">2025.03.03 - 2025.06.13 / 2025.09.01 – 2025.11.09</span>
-                            <!-- 문서 파일을 docs 폴더에 넣은 뒤 주석을 풀면 버튼이 생깁니다 -->
-                            <!-- <button type="button" class="link-btn js-docs" data-title="역사위인특화 AI 챗봇" data-folder="docs/projects" data-docs="20251109-sejong-gpt-summary">프로젝트정리</button> -->
-                        </div>
-                        <!-- 주요 성과: <li> 한 줄 = 성과 하나 -->
+                        <p class="pr-sub">4인 팀 · 기획 · 개발 / 개인 재구축</p>
+                        <div class="pr-meta"><span class="pr-date"><img class="ic ic-sm" src="icons/calendar.svg" alt="" width="14" height="14">2025.03.03 – 2025.06.13 / 2025.09.01 – 2025.11.09</span></div>
+
+                        <!-- 주요 성과: 종합설계(팀) / 재구축(개인) 두 묶음, 묶음 이름 옆 버튼 = 그 버전의 저장소 -->
                         <p class="pr-block">주요 성과</p>
+
+                        <div class="pr-label-row">
+                            <p class="pr-label">재구축 · 개인</p>
+                            <a class="link-btn link-sm" href="https://github.com/leejinwo0/sejong-gpt" target="_blank" rel="noopener">GitHub</a>
+                        </div>
                         <ul class="pr-points">
-                            <li>세종대왕과 대화하는 역사위인특화 AI 챗봇을 4학년 1·2학기에 걸쳐 기획 · 개발 (1학기 RAG 챗봇 → 2학기 EXAONE 3.5 파인튜닝)</li>
+                            <li>따로 존재하던 1학기 RAG 챗봇과 2학기 파인튜닝 모델을 하나의 시스템으로 통합해, 외부 API 없이 노트북 CPU만으로 동작하도록 처음부터 재구축</li>
+                            <li>한국민족문화대백과사전 54개 항목을 수집해 청크 384개의 지식베이스를 만들고, 같은 원천 문서로 검색 인덱스와 학습 데이터를 함께 구축</li>
+                            <li>Gemini로 QA 1,730개를 생성하고 말투 · 시간 경계 · 사실 정확도를 규칙 기반으로 자동 검수해 1,623개(94%) 선별</li>
+                            <li>소형 한국어 모델 3종을 같은 test 세트로 비교해 Kanana 1.5 2.1B를 선정하고, QLoRA 파인튜닝 후 과적합을 확인해 검증 손실이 가장 낮은 모델 채택</li>
+                            <li>학습 후 하오체 비율 0.009 → 0.994, ROUGE-L 0.200 → 0.393, 사료 연도 정확도 1.000 달성, 사료에 없는 질문은 지어내지 않고 모른다고 답하도록 개선</li>
+                            <li>임베딩 모델 3종을 Recall@k로 비교해 multilingual-e5-large 선정 (Recall@3 0.738), GGUF 양자화(1.3GB)와 ONNX 임베딩으로 PyTorch 없이 실행</li>
+                        </ul>
+
+                        <div class="pr-label-row">
+                            <p class="pr-label">종합설계 · 4인 팀</p>
+                        </div>
+                        <ul class="pr-points">
+                            <li>세종대왕과 대화하는 역사위인특화 AI 챗봇을 4학년 1 · 2학기에 걸쳐 기획 · 개발 (1학기 RAG 챗봇 → 2학기 EXAONE 3.5 파인튜닝)</li>
                             <li>2025 지역혁신 인재양성 연합 페스티발 데이터 분석 및 보안 부문 장려상 수상</li>
                             <li>세종대왕 관련 자료를 수집 · 정제 · 전처리해 RAG 검색 문서와 파인튜닝 학습 데이터 구축</li>
                             <li>LangChain · FAISS 기반 RAG로 관련 자료를 검색해 답변하는 챗봇을 Streamlit 화면으로 구현</li>
                             <li>STT · TTS 모델을 비교해 Google Cloud Speech-to-Text와 gTTS를 적용, 음성으로 묻고 답하는 대화 기능 구현</li>
                             <li>베이스 모델 평가로 후보 모델을 비교해 EXAONE 3.5를 선정하고, LoRA 파인튜닝과 양자화로 경량화한 모델 구축</li>
-                            <li>4학년 1·2학기 동안 팀장 역할을 맡아 전체 일정 관리 및 문서 작업</li>
+                            <li>4학년 1 · 2학기 동안 팀장 역할을 맡아 전체 일정 관리 및 문서 작업</li>
                         </ul>
 
                         <!-- 사용 기술: <span> 하나 = 기술 하나 -->
                         <p class="pr-block">사용 기술</p>
-                        <div class="pr-tags"><span>Python</span><span>LangChain</span><span>FAISS</span><span>Hugging Face</span><span>Groq API</span><span>Streamlit</span><span>Google Cloud STT</span><span>gTTS</span><span>EXAONE 3.5</span><span>LoRA</span><span>GitHub</span></div>
+                        <div class="pr-tags"><span>Python</span><span>Streamlit</span>
+                            <span>LangChain</span><span>FAISS</span>
+                            <span>Hugging Face</span><span>EXAONE 3.5</span><span>Kanana 1.5</span><span>LoRA · QLoRA</span>
+                            <span>llama.cpp</span><span>ONNX Runtime</span>
+                            <span>Gemini API</span>
+                            <span>GitHub</span>
+                        </div>
                     </article>
                 </li>
             </ol>
