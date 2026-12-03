@@ -1,0 +1,13 @@
+{
+  "name": "이진우",
+  "nameEn": "LEE JINWOO",
+  "birth": "2001.03.24",
+  "email": "leejinwo0@naver.com",
+  "github": "https://github.com/leejinwo0",
+  "currently": {
+    "role": "웹맵서비스개발(프로그래밍)",
+    "org": "서울특별시 디지털도시국 공간정보과",
+    "period": "2026.04.01 - 현재"
+  },
+  "focus": ["Python", "Java", "HTML/CSS", "JavaScript", "React", "SQL"]
+}
