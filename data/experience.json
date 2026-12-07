@@ -9,7 +9,7 @@
     "groups": [
       {
         "points": [
-          "LX공간정보아카데미 GIS 교육 7개 과정 이수 (오픈소스 GIS(QGIS), Geo-AI, 공간빅데이터, 디지털트윈 등)",
+          "LX공간정보아카데미 및 OSGeo Korea 등 GIS 교육 이수 (오픈소스 GIS(QGIS), Geo-AI, 공간빅데이터, 디지털트윈 등)",
           "스마트서울맵 Open API를 활용해 3·1운동 역사 스토리맵 웹페이지 「서울 히스토리맵, 1919년 3월 그날의 발자취」 제작",
           "스마트서울맵 테마 '3·1운동 시간여행', '3·1운동 생활속현장' 2종의 공간 데이터 검수 및 수정",
           "서울역사편찬원으로부터 사료를 제공받아 반영하고, 검토를 거쳐 콘텐츠와 테마 데이터의 역사적 정확도 확보"
@@ -17,6 +17,6 @@
       }
     ],
     "techTitle": "기술 스택",
-    "tech": ["QGIS", "PostgreSQL", "PostGIS", "GeoServer", "스마트서울맵 API", "OpenStreetMap", "Leaflet.js", "HTML/CSS", "JavaScript", "GitHub", "Vercel"]
+    "tech": ["QGIS", "PostgreSQL", "PostGIS", "GeoServer", "SmartSeoulMap OpenAPI", "OpenStreetMap", "Leaflet.js", "HTML/CSS", "JavaScript", "GitHub", "Vercel"]
   }
 ]

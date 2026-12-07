@@ -14,38 +14,43 @@ function esc(text) {
     .replace(/"/g, "&quot;");
 }
 
-// 버튼 하나 만들기
+// 아이콘: icons 폴더의 SVG를 글자색으로 칠해서 표시
+function icon(name, cls = "") {
+  return `<span class="ic ${cls}" style="--icon:url('icons/${esc(name)}.svg')" aria-hidden="true"></span>`;
+}
+
+// 버튼 하나 만들기 (TDS S 버튼)
 //   { label, href }          → 새 탭으로 여는 링크 (사이트 · GitHub)
 //   { label, folder, docs }  → PDF 미리보기 팝업 버튼 (수행계획서 등)
 function linkButton(link, title) {
   if (link.docs) {
-    return `<button type="button" class="link-btn link-sm js-docs" data-title="${esc(title)}" data-folder="${esc(link.folder)}" data-docs="${esc(link.docs)}">${esc(link.label)}</button>`;
+    return `<button type="button" class="btn btn-s btn-weak js-docs" data-title="${esc(title)}" data-folder="${esc(link.folder)}" data-docs="${esc(link.docs)}">${esc(link.label)}</button>`;
   }
-  return `<a class="link-btn link-sm" href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.label)}</a>`;
+  return `<a class="btn btn-s btn-secondary" href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.label)}</a>`;
 }
 
 // ---------- 첫 화면 (profile.json) ----------
 function renderHero(p) {
   document.getElementById("hero").innerHTML = `
     <div class="hero-main">
-      <p class="hero-eyebrow">PROFILE</p>
+      <p class="hero-eyebrow">웹맵 · 공간정보 개발자</p>
       <h1 class="hero-name">${esc(p.name)}</h1>
-      <p class="hero-en">${esc(p.nameEn)} <span class="hero-birth">${esc(p.birth)}</span></p>
+      <p class="hero-en">${esc(p.nameEn)}<span class="hero-birth">${esc(p.birth)}</span></p>
       <div class="hero-actions">
-        <button type="button" class="pill-btn pill-primary js-popup" data-title="이메일" data-value="${esc(p.email)}"><img src="icons/mail.svg" alt="" width="16" height="16">이메일</button>
-        <button type="button" class="pill-btn pill-primary js-popup" data-title="GitHub" data-value="${esc(p.github)}" data-link="${esc(p.github)}"><img src="icons/github.svg" alt="" width="16" height="16">GitHub</button>
+        <button type="button" class="btn btn-l btn-primary js-popup" data-title="이메일" data-desc="메일 주소를 복사해서 연락해 주세요." data-value="${esc(p.email)}">${icon("mail")}이메일</button>
+        <button type="button" class="btn btn-l btn-secondary js-popup" data-title="GitHub" data-desc="프로젝트 코드를 볼 수 있어요." data-value="${esc(p.github)}" data-link="${esc(p.github)}">${icon("github")}GitHub</button>
       </div>
     </div>
     <div class="hero-side">
       <div>
-        <p class="hero-label">CURRENTLY</p>
+        <p class="hero-label">지금 하는 일</p>
         <p class="hero-role">${esc(p.currently.role)}</p>
-        <p class="hero-org">@ ${esc(p.currently.org)}</p>
+        <p class="hero-org">${esc(p.currently.org)}</p>
         <p class="hero-period">${esc(p.currently.period)}</p>
       </div>
       <div>
-        <p class="hero-label">FOCUS</p>
-        <div class="focus-tags">${p.focus.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        <p class="hero-label">주로 쓰는 기술</p>
+        <div class="chips">${p.focus.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
       </div>
     </div>`;
 }
@@ -68,16 +73,27 @@ function renderCard(c) {
     .join("");
 
   return `
-    <li class="t-item">
-      <span class="t-dot" aria-hidden="true"></span>
+    <li>
       <article class="pr-card">
-        <div class="pr-head"><img class="ic" src="icons/${esc(c.icon)}.svg" alt="" width="18" height="18"><h3 class="pr-name">${esc(c.name)}</h3>${badge}</div>
-        <p class="pr-sub">${esc(c.sub)}</p>
-        <div class="pr-meta"><span class="pr-date"><img class="ic ic-sm" src="icons/calendar.svg" alt="" width="14" height="14">${esc(c.period)}</span>${topLinks}</div>
-        <p class="pr-block">주요 성과</p>
-        ${groups}
-        <p class="pr-block">${esc(c.techTitle || "사용 기술")}</p>
-        <div class="pr-tags">${c.tech.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        <div class="pr-top">
+          <span class="pr-avatar">${icon(c.icon)}</span>
+          <div class="pr-heading">
+            <div class="pr-head"><h3 class="pr-name">${esc(c.name)}</h3>${badge}</div>
+            <p class="pr-sub">${esc(c.sub)}</p>
+            <p class="pr-date">${esc(c.period)}</p>
+            ${topLinks ? `<div class="pr-links">${topLinks}</div>` : ""}
+          </div>
+        </div>
+        <div class="pr-body">
+          <div>
+            <p class="pr-block">주요 성과</p>
+            ${groups}
+          </div>
+          <div>
+            <p class="pr-block">${esc(c.techTitle || "사용 기술")}</p>
+            <div class="pr-tags">${c.tech.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+          </div>
+        </div>
       </article>
     </li>`;
 }
@@ -106,7 +122,7 @@ function renderMoreGroup(g) {
 // ---------- JSON 4개를 한꺼번에 읽어서 그리기 ----------
 async function loadJSON(path) {
   const res = await fetch(path);
-  if (!res.ok) throw new Error(path + " 를 불러오지 못했습니다");
+  if (!res.ok) throw new Error(path + " 파일을 불러오지 못했어요");
   return res.json();
 }
 
@@ -125,7 +141,7 @@ async function renderAll() {
   } catch (err) {
     console.error(err);
     document.getElementById("hero").innerHTML =
-      '<p class="hero-org">데이터를 불러오지 못했습니다. Live Server나 GitHub Pages에서 열어주세요.</p>';
+      '<p class="hero-error">내용을 불러오지 못했어요. Live Server나 GitHub Pages에서 열어 주세요.</p>';
   }
   updateActive(); // 내용이 채워진 뒤 메뉴 강조 다시 계산
 }
@@ -156,12 +172,14 @@ function updateActive() {
   setActive(current ? current.id : "");
 }
 
+const navBar = document.getElementById("nav-bar");
 let ticking = false;
 window.addEventListener("scroll", () => {
   if (ticking) return;
   ticking = true;
   requestAnimationFrame(() => {
     updateActive();
+    navBar.classList.toggle("scrolled", window.scrollY > 8); // 스크롤하면 아래 헤어라인 표시
     ticking = false;
   });
 });
@@ -182,27 +200,41 @@ links.forEach((a) => {
 // ---------------------------------------------------------
 const popup = document.getElementById("popup");
 const popupTitle = document.getElementById("popup-title");
+const popupDesc = document.getElementById("popup-desc");
 const popupValue = document.getElementById("popup-value");
 const copyBtn = document.getElementById("popup-copy");
 const goBtn = document.getElementById("popup-go");
 
 function openPopup(btn) {
   popupTitle.textContent = btn.dataset.title;
+  popupDesc.textContent = btn.dataset.desc || "";
   popupValue.textContent = btn.dataset.value;
-  copyBtn.textContent = "복사";
   // 바로가기: data-link가 있을 때만 보이기 (GitHub)
   goBtn.hidden = !btn.dataset.link;
   if (btn.dataset.link) goBtn.href = btn.dataset.link;
-  popup.showModal(); // 화면 가운데에 팝업 열기 (ESC로도 닫힘)
+  popup.showModal(); // 가운데 팝업 (휴대폰에서는 바텀시트), ESC로도 닫힘
 }
 
-// 복사 버튼
+// 토스트: 화면 아래에 잠깐 떴다가 사라지는 알림
+const toast = document.getElementById("toast");
+const toastText = document.getElementById("toast-text");
+let toastTimer;
+
+function showToast(message) {
+  toastText.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+}
+
+// 복사하기 버튼: 복사 후 팝업을 닫고 토스트로 알려주기
 copyBtn.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(popupValue.textContent);
-    copyBtn.textContent = "복사됨";
+    popup.close();
+    showToast(popupTitle.textContent + " 주소를 복사했어요");
   } catch {
-    copyBtn.textContent = "직접 선택해 복사해주세요";
+    showToast("주소를 길게 눌러 직접 복사해 주세요");
   }
 });
 
@@ -240,7 +272,11 @@ function showDoc(folder, key) {
   // 도구 막대 · 미리보기 칸 숨기고 가로 폭에 맞추기 (크롬 · 엣지)
   docFrame.src = src + "#toolbar=0&navpanes=0&view=FitH";
   docOpen.href = src; // "새 탭에서 크게 보기" 주소
-  docTabs.querySelectorAll(".doc-tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.key === key));
+  docTabs.querySelectorAll(".doc-tab").forEach((tab) => {
+    const on = tab.dataset.key === key;
+    tab.classList.toggle("active", on);
+    tab.setAttribute("aria-selected", on);
+  });
 }
 
 function openDocs(btn) {
@@ -252,6 +288,7 @@ function openDocs(btn) {
     const tab = document.createElement("button");
     tab.type = "button";
     tab.className = "doc-tab";
+    tab.setAttribute("role", "tab");
     tab.dataset.key = key;
     tab.textContent = docLabel(key, btn.textContent.trim());
     tab.addEventListener("click", () => showDoc(folder, key));

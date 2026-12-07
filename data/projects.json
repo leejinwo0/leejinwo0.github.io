@@ -15,7 +15,7 @@
             }
         ],
         "techTitle": "사용 기술",
-        "tech": ["HTML/CSS", "JavaScript", "Leaflet.js", "스마트서울맵 API", "OpenStreetMap", "GitHub", "Vercel"]
+        "tech": ["HTML/CSS", "JavaScript", "Leaflet.js", "SmartSeoulMap OpenAPI", "OpenStreetMap", "GitHub", "Vercel"]
     },
     {
         "icon": "folder",

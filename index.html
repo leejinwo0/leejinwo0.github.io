@@ -3,13 +3,13 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#FFFFFF">
     <title>이진우 | LEE JINWOO</title>
     <meta name="description" content="이진우 프로필 — 경력, 프로젝트, 학력, 병역, 교육, 수상, 자격증">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -17,20 +17,22 @@
     <!--
         ===================== 이 파일은 "틀"만 있습니다 =====================
         내용은 data 폴더의 JSON 파일에 있고, script.js가 읽어서 아래 빈 칸에 채워 넣습니다.
-          data/profile.json      첫 화면 (이름 · 생년월일 · 연락처 · CURRENTLY · FOCUS)
-          data/experience.json   01 경력
-          data/projects.json     02 프로젝트
-          data/more.json         03 학력 · 병역 · 교육 · 수상 · 자격증
+          data/profile.json      첫 화면 (이름 · 생년월일 · 연락처 · 지금 하는 일 · 주로 쓰는 기술)
+          data/experience.json   경력
+          data/projects.json     프로젝트
+          data/more.json         학력 · 병역 · 교육 · 수상 · 자격증
         내용을 고칠 때는 JSON 파일만 수정하면 됩니다.
+        디자인은 Toss Design System(TDS) 토큰을 따릅니다 (style.css 1번 참고).
     -->
 
-    <!-- ===================== 상단 메뉴 (스크롤해도 위에 붙어 있음) ===================== -->
-    <header class="nav-bar">
+    <!-- ===================== 상단 바 (스크롤해도 위에 붙어 있음) ===================== -->
+    <header class="nav-bar" id="nav-bar">
         <div class="nav-inner">
+            <a href="#top" class="nav-brand">이진우</a>
             <nav class="nav" aria-label="섹션 메뉴">
-                <a href="#experience" class="nav-link">Experience</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#more" class="nav-link">More</a>
+                <a href="#experience" class="nav-link">경력</a>
+                <a href="#projects" class="nav-link">프로젝트</a>
+                <a href="#more" class="nav-link">이력</a>
             </nav>
         </div>
     </header>
@@ -40,61 +42,68 @@
         <!-- ===================== 첫 화면 (data/profile.json) ===================== -->
         <section class="hero" id="hero"></section>
 
-        <!-- ===================== 01 경력 (data/experience.json) ===================== -->
+        <!-- ===================== 경력 (data/experience.json) ===================== -->
         <section id="experience" class="section">
             <div class="s-head">
-                <p class="s-eyebrow">01</p>
-                <h2 class="s-title">Experience</h2>
-                <p class="s-sub">경력</p>
+                <p class="s-eyebrow">Experience</p>
+                <h2 class="s-title">경력</h2>
             </div>
-            <ol class="t-list" id="experience-list"></ol>
+            <ol class="card-list" id="experience-list"></ol>
         </section>
 
-        <!-- ===================== 02 프로젝트 (data/projects.json) ===================== -->
+        <!-- ===================== 프로젝트 (data/projects.json) ===================== -->
         <section id="projects" class="section">
             <div class="s-head">
-                <p class="s-eyebrow">02</p>
-                <h2 class="s-title">Projects</h2>
-                <p class="s-sub">프로젝트</p>
+                <p class="s-eyebrow">Projects</p>
+                <h2 class="s-title">프로젝트</h2>
             </div>
-            <ol class="t-list" id="projects-list"></ol>
+            <ol class="card-list" id="projects-list"></ol>
         </section>
 
-        <!-- ===================== 03 그 밖의 이력 (data/more.json) ===================== -->
+        <!-- ===================== 그 밖의 이력 (data/more.json) ===================== -->
         <section id="more" class="section">
             <div class="s-head">
-                <p class="s-eyebrow">03</p>
-                <h2 class="s-title">More</h2>
+                <p class="s-eyebrow">More</p>
+                <h2 class="s-title">그 밖의 이력</h2>
                 <p class="s-sub">학력 · 병역 · 교육 · 수상 · 자격증</p>
             </div>
             <div class="m-grid" id="more-grid"></div>
         </section>
     </main>
 
-    <!-- ===================== 주소 팝업 (이메일 · GitHub) ===================== -->
-    <dialog id="popup" class="popup">
+    <!-- ===================== 주소 팝업 (이메일 · GitHub) — 휴대폰에서는 바텀시트 ===================== -->
+    <dialog id="popup" class="popup" aria-labelledby="popup-title">
         <div class="popup-inner">
             <p class="popup-title" id="popup-title"></p>
+            <p class="popup-desc" id="popup-desc"></p>
             <p class="popup-value" id="popup-value"></p>
             <div class="popup-actions">
-                <button type="button" class="popup-btn" id="popup-copy">복사</button>
+                <button type="button" class="btn btn-l btn-secondary" id="popup-close">닫기</button>
                 <!-- 바로가기: data-link가 있는 버튼(GitHub)에서만 보임 -->
-                <a class="popup-btn" id="popup-go" href="#" target="_blank" rel="noopener" hidden>바로가기</a>
-                <button type="button" class="popup-btn popup-btn-dark" id="popup-close">닫기</button>
+                <a class="btn btn-l btn-secondary" id="popup-go" href="#" target="_blank" rel="noopener" hidden>바로가기</a>
+                <button type="button" class="btn btn-l btn-primary" id="popup-copy">복사하기</button>
             </div>
         </div>
     </dialog>
 
     <!-- ===================== 문서 미리보기 팝업 (프로젝트 문서) ===================== -->
-    <dialog id="doc-popup" class="doc-popup">
+    <dialog id="doc-popup" class="doc-popup" aria-labelledby="doc-title">
         <div class="doc-head">
             <p class="doc-title" id="doc-title"></p>
-            <button type="button" class="popup-btn popup-btn-dark doc-close" id="doc-close">닫기</button>
+            <button type="button" class="btn btn-m btn-secondary" id="doc-close">닫기</button>
         </div>
-        <div class="doc-tabs" id="doc-tabs"></div>
+        <div class="doc-tabs" id="doc-tabs" role="tablist"></div>
         <iframe class="doc-frame" id="doc-frame" title="문서 미리보기"></iframe>
-        <a class="doc-open" id="doc-open" href="#" target="_blank" rel="noopener">새 탭에서 크게 보기</a>
+        <div class="doc-foot">
+            <a class="btn btn-m btn-weak" id="doc-open" href="#" target="_blank" rel="noopener">새 탭에서 크게 보기</a>
+        </div>
     </dialog>
+
+    <!-- ===================== 토스트 (복사 완료 알림) ===================== -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <span class="toast-icon" aria-hidden="true"></span>
+        <span id="toast-text"></span>
+    </div>
 
     <script src="script.js"></script>
 </body>
