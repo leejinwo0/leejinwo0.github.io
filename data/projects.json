@@ -5,9 +5,9 @@
         "sub": "1인 · 기획 · 개발 · 배포",
         "period": "2026.06.18 -",
         "links": [
-            { "label": "수행계획서", "folder": "docs/projects", "docs": "20260401-seoul-history-map-plan" },
-            { "label": "GitHub", "href": "https://github.com/leejinwo0/march-first-storypage" },
-            { "label": "URL", "href": "https://march-first-storypage.vercel.app/" }
+            { "label": "수행계획서", "folder": "docs/projects", "docs": "seoul-historymap-project-plan" },
+            { "label": "GitHub", "href": "https://github.com/leejinwo0/seoul-historymap" },
+            { "label": "URL", "href": "https://seoul-historymap.vercel.app/" }
         ],
         "groups": [
             {
@@ -15,7 +15,7 @@
             }
         ],
         "techTitle": "사용 기술",
-        "tech": ["HTML/CSS", "JavaScript", "Leaflet.js", "SmartSeoulMap OpenAPI", "OpenStreetMap", "GitHub", "Vercel"]
+        "tech": ["HTML/CSS", "JavaScript", "Leaflet.js", "SmartSeoulMap", "OpenStreetMap", "OpenAPI", "Geojson", "GitHub", "Vercel"]
     },
     {
         "icon": "folder",
