@@ -9,38 +9,38 @@
    ========================================================= */
 :root {
     /* 브랜드 */
-    --blue-500: #3182F6;
+    --blue-500: #3182f6;
     /* 주요 액션 · 강조 */
-    --blue-50: #E8F3FF;
+    --blue-50: #e8f3ff;
     /* 브랜드 약한 배경 (배지 · 칩) */
 
     /* 그레이스케일 (cool-blue 중성색, 순수 검정 없음) */
-    --grey-900: #191F28;
+    --grey-900: #191f28;
     /* 기본 글자 */
-    --grey-800: #333D4B;
-    --grey-700: #4E5968;
+    --grey-800: #333d4b;
+    --grey-700: #4e5968;
     /* 보조 글자 */
-    --grey-600: #6B7684;
-    --grey-500: #8B95A1;
-    --grey-400: #B0B8C1;
-    --grey-300: #D1D6DB;
-    --grey-200: #E5E8EB;
+    --grey-600: #6b7684;
+    --grey-500: #8b95a1;
+    --grey-400: #b0b8c1;
+    --grey-300: #d1d6db;
+    --grey-200: #e5e8eb;
     /* 기본 헤어라인 */
-    --grey-100: #F2F4F6;
+    --grey-100: #f2f4f6;
     /* 보조 표면 */
-    --grey-50: #F9FAFB;
-    --white: #FFFFFF;
+    --grey-50: #f9fafb;
+    --white: #ffffff;
 
-    --green-500: #03A85C;
+    --green-500: #03a85c;
 
     /* 알파 토큰 */
-    --press-overlay: rgba(0, 0, 0, .26);
-    --bg-overlay: rgba(0, 0, 0, .56);
+    --press-overlay: rgba(0, 0, 0, 0.26);
+    --bg-overlay: rgba(0, 0, 0, 0.56);
 
     /* 그림자: 떠 있는 표면(팝업 · 토스트)에서만 */
-    --shadow-1: 0 1px 2px rgba(2, 9, 41, .04), 0 1px 1px rgba(2, 9, 41, .04);
-    --shadow-3: 0 12px 32px rgba(2, 9, 41, .10), 0 2px 6px rgba(2, 9, 41, .06);
-    --shadow-toast: 0 8px 24px rgba(2, 9, 41, .16);
+    --shadow-1: 0 1px 2px rgba(2, 9, 41, 0.04), 0 1px 1px rgba(2, 9, 41, 0.04);
+    --shadow-3: 0 12px 32px rgba(2, 9, 41, 0.1), 0 2px 6px rgba(2, 9, 41, 0.06);
+    --shadow-toast: 0 8px 24px rgba(2, 9, 41, 0.16);
 
     /* 라운드 사다리 */
     --r-s: 8px;
@@ -88,11 +88,17 @@ body {
     word-break: keep-all;
 }
 
-h1, h2, h3, p, ol, ul {
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
     margin: 0;
 }
 
-ol, ul {
+ol,
+ul {
     list-style: none;
     padding: 0;
 }
@@ -161,7 +167,7 @@ button {
 
 @media (hover: hover) {
     .btn:hover::after {
-        opacity: .12;
+        opacity: 0.12;
     }
 
     .btn:active::after {
@@ -220,7 +226,7 @@ button {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(255, 255, 255, .92);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: saturate(180%) blur(12px);
     -webkit-backdrop-filter: saturate(180%) blur(12px);
     border-bottom: 1px solid transparent;
@@ -263,7 +269,9 @@ button {
     font-size: 15px;
     font-weight: 600;
     color: var(--grey-600);
-    transition: color var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease);
+    transition:
+        color var(--dur-base) var(--ease),
+        background-color var(--dur-base) var(--ease);
 }
 
 @media (hover: hover) {
@@ -465,7 +473,7 @@ button {
     background: var(--white);
     border: 1px solid var(--grey-200);
     border-radius: var(--r-3xl);
-    padding: 28px 32px 32px;
+    padding: 28px 28px 32px;
 }
 
 .pr-top {
@@ -531,8 +539,8 @@ button {
     padding-top: 24px;
     border-top: 1px solid var(--grey-200);
     display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 32px;
+    grid-template-columns: 1fr 180px;
+    gap: 24px;
 }
 
 .pr-block {
@@ -551,7 +559,7 @@ button {
     margin: 20px 0 10px;
 }
 
-.pr-block+.pr-label-row {
+.pr-block + .pr-label-row {
     margin-top: 0;
 }
 
@@ -573,6 +581,7 @@ button {
     padding-left: 16px;
     font-size: 15px;
     line-height: 1.6;
+    letter-spacing: -0.01em;
     color: var(--grey-700);
 }
 
@@ -580,7 +589,7 @@ button {
     content: "";
     position: absolute;
     left: 2px;
-    top: .72em;
+    top: 0.72em;
     width: 4px;
     height: 4px;
     border-radius: 50%;
@@ -590,18 +599,18 @@ button {
 .pr-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px;
 }
 
 .pr-tags span {
     display: inline-flex;
     align-items: center;
-    height: 28px;
-    padding: 0 10px;
+    height: 26px;
+    padding: 0 8px;
     border-radius: var(--r-s);
     background: var(--grey-100);
     color: var(--grey-800);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
 }
 
@@ -722,7 +731,7 @@ dialog[open]::backdrop {
 @keyframes dialog-in {
     from {
         opacity: 0;
-        transform: translateY(8px) scale(.98);
+        transform: translateY(8px) scale(0.98);
     }
 }
 
@@ -844,7 +853,9 @@ dialog[open]::backdrop {
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+    transition:
+        background-color var(--dur-base) var(--ease),
+        color var(--dur-base) var(--ease);
 }
 
 .doc-tab.active {
@@ -890,7 +901,9 @@ dialog[open]::backdrop {
     opacity: 0;
     transform: translate(-50%, 8px);
     pointer-events: none;
-    transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+    transition:
+        opacity var(--dur-base) var(--ease),
+        transform var(--dur-base) var(--ease);
 }
 
 .toast.show {
@@ -1003,7 +1016,7 @@ dialog[open]::backdrop {
         max-width: 100%;
         margin: auto 0 0;
         border-radius: var(--r-3xl) var(--r-3xl) 0 0;
-        box-shadow: 0 -2px 12px rgba(2, 9, 41, .06);
+        box-shadow: 0 -2px 12px rgba(2, 9, 41, 0.06);
     }
 
     .popup[open] {
