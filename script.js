@@ -19,12 +19,12 @@ function icon(name, cls = "") {
     return `<span class="ic ${cls}" style="--icon:url('icons/${esc(name)}.svg')" aria-hidden="true"></span>`;
 }
 
-// 버튼 하나 만들기 (TDS S 버튼)
+// 버튼 하나 만들기 (TDS S 버튼, 모두 같은 회색 버튼)
 //   { label, href }          → 새 탭으로 여는 링크 (사이트 · GitHub)
 //   { label, folder, docs }  → PDF 미리보기 팝업 버튼 (수행계획서 등)
 function linkButton(link, title) {
     if (link.docs) {
-        return `<button type="button" class="btn btn-s btn-weak js-docs" data-title="${esc(title)}" data-folder="${esc(link.folder)}" data-docs="${esc(link.docs)}">${esc(link.label)}</button>`;
+        return `<button type="button" class="btn btn-s btn-secondary js-docs" data-title="${esc(title)}" data-folder="${esc(link.folder)}" data-docs="${esc(link.docs)}">${esc(link.label)}</button>`;
     }
     return `<a class="btn btn-s btn-secondary" href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.label)}</a>`;
 }
@@ -55,9 +55,11 @@ function renderHero(p) {
 }
 
 // ---------- 상세 카드 (experience.json · projects.json 공용) ----------
-//   groups가 하나이고 label이 없으면 → 주요 성과 목록 하나
+//   groups가 하나이고 label이 없으면 → 성과 목록 하나
 //   label이 있으면 → "리팩터링 · 개인" 같은 묶음 이름 + 버튼 + 목록
-function renderCard(c) {
+//   pointsTitle = 성과 목록 소제목 (경력: "업무 및 성과", 프로젝트: "주요 성과")
+//                 카드 JSON에 "pointsTitle"을 넣으면 그 카드만 바꿀 수 있음
+function renderCard(c, pointsTitle = "주요 성과") {
     const badge = c.badge ? `<span class="badge">${esc(c.badge)}</span>` : "";
     const topLinks = (c.links || []).map((l) => linkButton(l, c.name)).join("");
 
@@ -85,7 +87,7 @@ function renderCard(c) {
         </div>
         <div class="pr-body">
           <div>
-            <p class="pr-block">주요 성과</p>
+            <p class="pr-block">${esc(c.pointsTitle || pointsTitle)}</p>
             ${groups}
           </div>
           <div>
@@ -131,11 +133,12 @@ async function renderAll() {
             loadJSON("data/profile.json"),
             loadJSON("data/experience.json"),
             loadJSON("data/projects.json"),
-            loadJSON("data/more.json"),
+            loadJSON("data/resume.json"),
         ]);
         renderHero(profile);
-        document.getElementById("experience-list").innerHTML = experience.map(renderCard).join("");
-        document.getElementById("projects-list").innerHTML = projects.map(renderCard).join("");
+        // 경력은 "업무 및 성과", 프로젝트는 "주요 성과"
+        document.getElementById("experience-list").innerHTML = experience.map((c) => renderCard(c, "업무 및 성과")).join("");
+        document.getElementById("projects-list").innerHTML = projects.map((c) => renderCard(c, "주요 성과")).join("");
         document.getElementById("more-grid").innerHTML = more.map(renderMoreGroup).join("");
     } catch (err) {
         console.error(err);
@@ -247,6 +250,7 @@ popup.addEventListener("click", (e) => {
 // 3. 프로젝트 문서 미리보기 팝업
 //    PDF 위치 = data-folder + "/" + data-docs + ".pdf" (여러 개면 쉼표로 → 탭)
 //    탭 이름 = 파일 이름 끝의 문서종류(DOC_TYPES), 없으면 버튼 글자
+//    ※ 휴대폰은 팝업 안에 PDF를 못 띄워서, 바로 새 탭으로 열거나 문서 목록을 보여줍니다.
 // ---------------------------------------------------------
 const DOC_TYPES = {
     plan: "수행계획서",
@@ -278,11 +282,41 @@ function showDoc(folder, key) {
     });
 }
 
+// 휴대폰인지 확인 (휴대폰 브라우저는 팝업 안에 PDF를 제대로 못 띄움)
+const isMobile = () => window.matchMedia("(max-width: 640px)").matches;
+
 function openDocs(btn) {
     const folder = btn.dataset.folder;
     const keys = btn.dataset.docs.split(",").map((k) => k.trim());
+    const pdf = (key) => folder + "/" + key + ".pdf";
+
+    // 휴대폰: 문서가 하나면 바로 새 탭으로 열기
+    if (isMobile() && keys.length === 1) {
+        window.open(pdf(keys[0]), "_blank", "noopener");
+        return;
+    }
+
     docTitle.textContent = btn.dataset.title;
     docTabs.innerHTML = "";
+
+    // 휴대폰 + 문서 여러 개: 미리보기 대신 문서 목록 (누르면 새 탭)
+    if (isMobile()) {
+        docPopup.classList.add("is-list");
+        keys.forEach((key) => {
+            const a = document.createElement("a");
+            a.className = "doc-item";
+            a.href = pdf(key);
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.textContent = docLabel(key, btn.textContent.trim());
+            docTabs.appendChild(a);
+        });
+        docPopup.showModal();
+        return;
+    }
+
+    // PC: 탭 + PDF 미리보기
+    docPopup.classList.remove("is-list");
     keys.forEach((key) => {
         const tab = document.createElement("button");
         tab.type = "button";

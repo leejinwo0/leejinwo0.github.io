@@ -1,5 +1,5 @@
 /* =========================================================
-   Toss Design System(TDS) 기반 스타일
+   Toss Design System(TDS) 기반 스타일 (+ 알약형 상단 바 · 배지 · 카드 hover)
    - 색 · 글꼴 · 간격 · 라운드 · 모션 값은 toss.md 토큰을 그대로 씁니다.
    - 흰 캔버스 + 토스 블루는 주요 액션에만, 1px 헤어라인, 평면 표면.
    ========================================================= */
@@ -39,6 +39,7 @@
 
     /* 그림자: 떠 있는 표면(팝업 · 토스트)에서만 */
     --shadow-1: 0 1px 2px rgba(2, 9, 41, 0.04), 0 1px 1px rgba(2, 9, 41, 0.04);
+    --shadow-2: 0 4px 12px rgba(2, 9, 41, 0.06), 0 1px 2px rgba(2, 9, 41, 0.04);
     --shadow-3: 0 12px 32px rgba(2, 9, 41, 0.1), 0 2px 6px rgba(2, 9, 41, 0.06);
     --shadow-toast: 0 8px 24px rgba(2, 9, 41, 0.16);
 
@@ -72,7 +73,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 88px;
     -webkit-text-size-adjust: 100%;
 }
 
@@ -226,27 +227,31 @@ button {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: saturate(180%) blur(12px);
-    -webkit-backdrop-filter: saturate(180%) blur(12px);
-    border-bottom: 1px solid transparent;
-    transition: border-color var(--dur-base) var(--ease);
+    padding: 12px 24px 8px;
+    background: var(--white);
 }
 
-/* 스크롤하면 헤어라인 표시 (script.js가 붙임) */
-.nav-bar.scrolled {
-    border-bottom-color: var(--grey-200);
-}
-
+/* 떠 있는 알약형 바 */
 .nav-inner {
-    max-width: var(--max);
-    height: 60px;
+    max-width: calc(var(--max) - 48px);
+    height: 56px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 8px 0 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border: 1px solid var(--grey-200);
+    border-radius: var(--r-full);
+    transition: box-shadow var(--dur-base) var(--ease);
+}
+
+/* 스크롤하면 얇은 그림자 (script.js가 붙임) */
+.nav-bar.scrolled .nav-inner {
+    box-shadow: var(--shadow-2);
 }
 
 .nav-brand {
@@ -264,8 +269,8 @@ button {
     display: inline-flex;
     align-items: center;
     min-height: 40px;
-    padding: 0 14px;
-    border-radius: var(--r-m);
+    padding: 0 16px;
+    border-radius: var(--r-full);
     font-size: 15px;
     font-weight: 600;
     color: var(--grey-600);
@@ -281,10 +286,10 @@ button {
     }
 }
 
-/* 지금 보고 있는 섹션 (script.js가 붙임) */
+/* 지금 보고 있는 섹션: 검정 채움 (TDS chip active) */
 .nav-link.active {
-    color: var(--grey-900);
-    background: var(--grey-100);
+    color: var(--white);
+    background: var(--grey-900);
 }
 
 /* =========================================================
@@ -297,11 +302,16 @@ button {
 }
 
 .hero {
-    padding: 72px 0 24px;
+    padding: 64px 0 24px;
     display: grid;
     grid-template-columns: 1fr 400px;
-    align-items: end;
     gap: 40px;
+}
+
+/* PC: 이름 · 버튼과 카드를 같은 높이로 위쪽에 맞춤 */
+.hero-main,
+.hero-side {
+    align-self: start;
 }
 
 .hero-eyebrow {
@@ -312,15 +322,15 @@ button {
 
 .hero-name {
     margin-top: 8px;
-    font-size: clamp(40px, 7vw, 56px);
+    font-size: clamp(56px, 8vw, 88px);
     font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
 }
 
 .hero-en {
-    margin-top: 2px;
-    font-size: 15px;
+    margin-top: 8px;
+    font-size: 18px;
     font-weight: 500;
     color: var(--grey-600);
 }
@@ -338,6 +348,16 @@ button {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+}
+
+/* 이메일 · GitHub 버튼: 같은 색 + XL 크기 */
+.hero-actions .btn {
+    min-height: 56px;
+    padding: 0 24px;
+    border-radius: var(--r-xl);
+    font-size: 17px;
+    background: var(--grey-100);
+    color: var(--grey-900);
 }
 
 /* 오른쪽: 지금 하는 일 카드 (회색 보조 표면) */
@@ -370,13 +390,17 @@ button {
 }
 
 .hero-period {
-    margin-top: 8px;
+    margin-top: 10px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--grey-600);
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: rgba(3, 168, 92, 0.1);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green-500);
     font-variant-numeric: tabular-nums;
 }
 
@@ -385,7 +409,7 @@ button {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--green-500);
+    background: currentColor;
 }
 
 .hero-error {
@@ -418,6 +442,8 @@ button {
    ========================================================= */
 .section {
     padding-top: 80px;
+    /* 메뉴를 눌러 이동할 때 섹션 위 여백을 줄여서 제목이 상단 바 바로 아래에 오게 */
+    scroll-margin-top: -60px;
 }
 
 .s-head {
@@ -474,6 +500,16 @@ button {
     border: 1px solid var(--grey-200);
     border-radius: var(--r-3xl);
     padding: 28px 28px 32px;
+    transition:
+        transform var(--dur-base) var(--ease),
+        border-color var(--dur-base) var(--ease);
+}
+
+@media (hover: hover) {
+    .pr-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--grey-300);
+    }
 }
 
 .pr-top {
@@ -539,7 +575,7 @@ button {
     padding-top: 24px;
     border-top: 1px solid var(--grey-200);
     display: grid;
-    grid-template-columns: 1fr 180px;
+    grid-template-columns: 1fr 240px;
     gap: 24px;
 }
 
@@ -599,15 +635,15 @@ button {
 .pr-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 6px;
 }
 
 .pr-tags span {
     display: inline-flex;
     align-items: center;
     height: 26px;
-    padding: 0 8px;
-    border-radius: var(--r-s);
+    padding: 0 10px;
+    border-radius: var(--r-full);
     background: var(--grey-100);
     color: var(--grey-800);
     font-size: 12px;
@@ -646,7 +682,15 @@ button {
 }
 
 .m-count {
-    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 6px;
+    background: var(--blue-50);
+    font-size: 13px;
     font-weight: 700;
     color: var(--blue-500);
     font-variant-numeric: tabular-nums;
@@ -937,8 +981,13 @@ dialog[open]::backdrop {
 @media (max-width: 900px) {
     .hero {
         grid-template-columns: 1fr;
-        align-items: start;
+        grid-template-rows: auto 1fr;
         gap: 32px;
+    }
+
+    /* 모바일: 카드는 첫 화면 아래쪽으로 */
+    .hero-side {
+        align-self: end;
     }
 
     .pr-body {
@@ -960,13 +1009,19 @@ dialog[open]::backdrop {
 
 /* 휴대폰: 단일 컬럼, 24px → 20px 여백, 팝업은 바텀시트로 */
 @media (max-width: 640px) {
+    .nav-bar {
+        padding: 10px 12px 0;
+    }
+
     .nav-inner {
-        height: 56px;
-        padding: 0 12px 0 20px;
+        height: 52px;
+        padding: 0 6px 0 18px;
+        gap: 8px;
     }
 
     .nav-link {
-        padding: 0 10px;
+        min-height: 38px;
+        padding: 0 12px;
         font-size: 14px;
     }
 
@@ -974,8 +1029,11 @@ dialog[open]::backdrop {
         padding: 0 20px 80px;
     }
 
+    /* 모바일: 첫 화면을 화면 높이만큼 채워서 경력이 처음엔 안 보이게 */
     .hero {
-        padding: 40px 0 8px;
+        min-height: calc(100vh - 62px);
+        min-height: calc(100svh - 62px);
+        padding: 40px 0 32px;
     }
 
     .hero-actions .btn {
@@ -984,6 +1042,7 @@ dialog[open]::backdrop {
 
     .section {
         padding-top: 64px;
+        scroll-margin-top: -50px;
     }
 
     .pr-card {
@@ -1058,6 +1117,53 @@ dialog[open]::backdrop {
 
     .doc-foot .btn {
         flex: 1;
+    }
+
+    /* 휴대폰 + 문서 여러 개: 미리보기 대신 문서 목록 바텀시트 */
+    .doc-popup.is-list {
+        height: fit-content;
+        max-height: 90vh;
+        margin: auto 0 0;
+        border-radius: var(--r-3xl) var(--r-3xl) 0 0;
+    }
+
+    .doc-popup.is-list .doc-frame,
+    .doc-popup.is-list .doc-foot {
+        display: none;
+    }
+
+    .doc-popup.is-list .doc-tabs {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: auto;
+        max-width: none;
+        margin: 0 20px calc(20px + env(safe-area-inset-bottom));
+        padding: 0;
+        background: none;
+    }
+
+    .doc-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 56px;
+        padding: 0 20px;
+        border-radius: var(--r-xl);
+        background: var(--grey-100);
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--grey-900);
+    }
+
+    /* 오른쪽 화살표 */
+    .doc-item::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-top: 2px solid var(--grey-400);
+        border-right: 2px solid var(--grey-400);
+        transform: rotate(45deg);
     }
 }
 
